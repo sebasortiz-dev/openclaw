@@ -706,7 +706,8 @@ describe("runMessageAction sandboxed media validation", () => {
       if (result.kind !== "send") {
         throw new Error("expected send result");
       }
-      expect(result.sendResult?.mediaUrl).toBe(tmpFile);
+      // Windows may expand rooted paths like "\tmp\..." to include the current drive.
+      expect(result.sendResult?.mediaUrl).toBe(path.resolve(tmpFile));
       const hostTmpOutsideOpenClaw = path.join(os.tmpdir(), "outside-openclaw", "test-media.png");
       await expect(
         runMessageAction({
